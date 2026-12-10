@@ -19,7 +19,7 @@ Marks a check as degraded if:
 import { markCheckAsDegraded } from '@checkly/playwright-helpers'
 
 test("Checkly Multistep", async ({ request }) => {
-  test.step('Google', () => {
+  await test.step('Google', async () => {
     const response = await request.get('https://google.com')
     const data = await response.json()
 
@@ -30,9 +30,11 @@ test("Checkly Multistep", async ({ request }) => {
 })
 ```
 
+Inside a Playwright test, `markCheckAsDegraded` also adds a `checkly-degraded` annotation to the running test. The annotation carries the reason as its description. It shows in the Playwright report.
+
 #### Arguments
 
-- `reason` String (optional). Logged when the method is called. Used to identify which method caused the degradation.
+- `reason` String (optional). It is stored as the reason the check is degraded. Inside a Playwright test, it is also added to the `checkly-degraded` annotation as its description.
 
 ### getAPIResponseTime
 
@@ -42,7 +44,7 @@ Gets the request response time.
 import { getAPIResponseTime } from '@checkly/playwright-helpers'
 
 test("Checkly Multistep", async ({ request }) => {
-  test.step('Google', () => {
+  await test.step('Google', async () => {
     const response = await request.get('https://google.com')
 
     console.log(getAPIResponseTime(response))
@@ -53,6 +55,14 @@ test("Checkly Multistep", async ({ request }) => {
 #### Arguments
 
 - `response` [APIResponse](https://playwright.dev/docs/api/class-apiresponse) (required). A response from a Playwright API request.
+
+#### Types
+
+The package exports the `APIResponse` and `Timings` types that `getAPIResponseTime` uses.
+
+```
+import type { APIResponse, Timings } from '@checkly/playwright-helpers'
+```
 
 ## Support
 
