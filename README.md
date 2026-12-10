@@ -30,7 +30,7 @@ test("Checkly Multistep", async ({ request }) => {
 })
 ```
 
-Inside a Playwright test, `markCheckAsDegraded` also adds a `checkly-degraded` annotation to the running test. The annotation carries the reason as its description. It shows in the Playwright report.
+From version 1.1.0, inside a Playwright test, `markCheckAsDegraded` also adds a `checkly-degraded` annotation to the running test. The annotation carries the reason as its description. It shows in the Playwright report.
 
 #### Arguments
 
